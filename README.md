@@ -16,3 +16,4 @@ A dumb encrypted blob store. It never sees plaintext: devices encrypt with a key
 Keep the passphrase safe: it cannot be recovered. Lose it and the relay data is unreadable (local data is unaffected).
 
 The relay speaks plain HTTP: put it behind TLS only (CranL provides HTTPS). The app refuses non-https addresses. To rotate the token, change `SYNC_TOKEN` and update it on every device.
+
