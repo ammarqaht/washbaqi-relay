@@ -23,7 +23,18 @@ export class MemoryStore {
 }
 
 export class PgStore {
-  constructor(pool) { this.pool = pool; }
+  // TABLE_PREFIX puts this relay's tables beside others (and gives a clean slate by changing it).
+  constructor(pool, prefix = process.env.TABLE_PREFIX ?? '') {
+    const p = prefix.replace(/[^a-z0-9_]/gi, '');
+    const rewrite = (q) => (typeof q === 'string' && p ? q.replace(/\b(blobs|meta)\b/g, `${p}$1`) : q);
+    this.pool = {
+      query: (q, v) => pool.query(rewrite(q), v),
+      connect: async () => {
+        const c = await pool.connect();
+        return { query: (q, v) => c.query(rewrite(q), v), release: () => c.release() };
+      },
+    };
+  }
   async init() {
     await this.pool.query(`
       CREATE TABLE IF NOT EXISTS blobs (
