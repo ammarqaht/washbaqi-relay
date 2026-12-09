@@ -1,0 +1,14 @@
+{
+  "name": "washbaqi-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opaque encrypted change-log relay for Washbaqi (D-011). Stores ciphertext only.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "8.13.1" }
+}
